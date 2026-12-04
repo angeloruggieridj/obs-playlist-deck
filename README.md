@@ -389,6 +389,7 @@ or fix a translation, change `locales.json`, run the generator, and open a PR.
 | **OBS Studio** | **30.0 – 33.0.3** |
 | **Verified by** | Compile and link against each version's OBS SDK in CI — not a runtime test. |
 | **Built against** | 33.0.3 |
+| **Also builds against** | 33.1.0-beta1 (prerelease, not supported) |
 | **Platforms** | Windows x64, Linux x86_64 (Ubuntu 24.04 and 26.04), macOS universal (Intel + Apple Silicon) |
 | **Qt** | Qt 6 — on Windows and macOS, the exact Qt the targeted OBS ships |
 
@@ -407,6 +408,7 @@ or fix a translation, change `locales.json`, run the generator, and open a PR.
 | `32.2.0` | ✅ compiles and links | Ubuntu 24.04 |
 | `33.0.0` | ✅ compiles and links | Ubuntu 26.04 (container) |
 | `33.0.3` | ✅ compiles and links | Ubuntu 26.04 (container) |
+| `33.1.0-beta1` | ✅ compiles and links | Ubuntu 26.04 (container) |
 
 Generated from [`obs-compat.json`](obs-compat.json) by `tools/obs_compat.py`.
 </details>

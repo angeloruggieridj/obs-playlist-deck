@@ -1,11 +1,11 @@
 {
-  "beta_tested": null,
+  "beta_tested": "33.1.0-beta1",
   "floor": {
     "reason": "obs_frontend_add_dock_by_id() was introduced in OBS 30.0",
     "version": "30.0"
   },
   "gaps": [],
-  "generated": "2026-11-22",
+  "generated": "2026-12-04",
   "max_tested": "33.0.3",
   "min_supported": "30.0",
   "results": {
@@ -55,6 +55,11 @@
       "status": "ok"
     },
     "33.0.3": {
+      "env": "resolute",
+      "phase": null,
+      "status": "ok"
+    },
+    "33.1.0-beta1": {
       "env": "resolute",
       "phase": null,
       "status": "ok"
