@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playlist Deck for OBS</title>
+  <meta name="description" content="A dock for OBS Studio that queues your local clips and plays them through the media source you already have. No file paths to edit on air.">
+  <meta property="og:title" content="Playlist Deck for OBS — Your rundown, inside OBS.">
+  <meta property="og:description" content="A dock for OBS Studio that queues your local clips and plays them through the media source you already have. No file paths to edit on air.">
+  <meta property="og:image" content="https://angeloruggieridj.github.io/obs-playlist-deck/img/playlist-deck-dock.jpg">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Cpath d='M8 9l8 5-8 5z' fill='%23fff'/%3E%3Cpath d='M19 11h6M19 16h6M8 23h17' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">Playlist Deck for OBS</a>
+    <nav class="nav-links">
+      <a href="#why" data-i18n="nav.why">Why</a>
+      <a href="#modes" data-i18n="nav.modes">Modes</a>
+      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#remote" data-i18n="nav.remote">Remote</a>
+      <a href="https://github.com/angeloruggieridj/obs-playlist-deck">GitHub</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="it" aria-pressed="false">IT</button>
+    </div>
+    <a class="btn btn-small" href="#download" data-i18n="nav.download">Download</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <h1 class="hero-name">Playlist Deck for OBS</h1>
+    <p class="hero-tag" data-i18n="hero.title">Your rundown, inside OBS.</p>
+    <p class="lead" data-i18n="hero.lead">A dock that queues your local clips and plays them through the media source you already have. No file paths to edit on air, no browser source, no web server.</p>
+    <div class="cta">
+      <a class="btn btn-dl" href="https://github.com/angeloruggieridj/obs-playlist-deck/releases/latest" data-dl><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10"/></svg><span data-dl-label>Download for Windows</span></a>
+      <a class="link" href="#why" data-i18n="hero.how">See how it works ›</a>
+    </div>
+    <div class="stage" id="hero-stage" data-start-mode="loop" data-auto aria-hidden="true">
+      <figure class="screen">
+        <div class="field monitor" data-mon data-clip="1">
+          <span class="mon-tag" data-mon-tag hidden></span>
+          <div class="clip"><span class="clip-kicker" data-mon-kicker>01</span><span class="clip-title" data-mon-title>Opening titles</span></div>
+          <span class="sheen"></span>
+          <span class="live">LIVE</span>
+        </div>
+        <figcaption><span class="screen-label" data-i18n="stage.program">Program, driven by your Media Source</span></figcaption>
+      </figure>
+      <div class="deck">
+        <div class="deck-head">Playlist Deck</div>
+        <div class="np">
+          <p class="np-title"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span data-np-title>Opening titles</span><span class="np-len" data-np-len>0:04</span></p>
+          <div class="np-bar"><i data-np-fill></i></div>
+          <p class="np-time"><span data-np-time>0:00 / 0:04</span><span data-np-left>-0:04</span><span class="np-next" data-np-next></span></p>
+        </div>
+        <ol class="rows" data-rows></ol>
+        <p class="deck-status" data-deck-status></p>
+      </div>
+    </div>
+    <p class="duel-note" data-i18n="stage.note">The dock feeds one clip after another into the same source. Clips here last a few seconds.</p>
+  </section>
+
+  <section class="miss" id="why">
+    <div class="miss-pin">
+      <div class="wrap narrow center">
+        <p class="eyebrow" data-i18n="why.eyebrow">The problem</p>
+        <h2 data-i18n="why.title">Every clip change happens on air.</h2>
+        <div class="props" aria-hidden="true">
+          <div class="props-bar"><span data-i18n="why.props">Properties for “Media Source”</span><span class="live">LIVE</span></div>
+          <div class="props-row"><span class="props-label" data-i18n="why.local">Local file</span><span class="props-path" data-path>D:\Show\opening-titles.mp4</span><span class="props-btn" data-i18n="why.browse">Browse</span></div>
+        </div>
+        <ol class="steps" data-steps>
+          <li data-i18n="why.s1">Open the source’s properties</li>
+          <li data-i18n="why.s2">Browse for the next file</li>
+          <li data-i18n="why.s3">Find it among the others</li>
+          <li data-i18n="why.s4">Confirm</li>
+        </ol>
+        <p class="miss-cap" data-i18n="miss.cap">All the while, Program shows what the source still holds.</p>
+        <p class="body" data-i18n="why.body">A Media Source plays one file. To play the next one by hand you open its properties, browse, find the file and confirm, live. Pick the wrong intro.mp4 and it goes straight to air.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="center narrow">
+        <p class="eyebrow" data-i18n="sol.eyebrow">The fix</p>
+        <h2 data-i18n="sol.title">Keep your media source.</h2>
+        <p class="body" data-i18n="sol.body">Pick the Media Source or VLC Source you already set up. The deck feeds it one item after another, through the settings it really reads. Your filters, transforms and scenes stay as they are.</p>
+      </div>
+      <div class="tour">
+        <ul class="tour-notes">
+          <li><b data-i18n="tour.np.t">Now playing</b><span data-i18n="tour.np.b">Elapsed, total and remaining time, a seekable bar, and the clip that comes next.</span></li>
+          <li><b data-i18n="tour.src.t">Your source</b><span data-i18n="tour.src.b">Chosen from a dropdown. The deck never picks one for you and never changes a file path you set up.</span></li>
+          <li><b data-i18n="tour.lib.t">A library of playlists</b><span data-i18n="tour.lib.b">Switch between named sets from the picker at the top.</span></li>
+        </ul>
+        <figure class="tour-shot"><img src="img/playlist-deck-dock.jpg" width="688" height="1180" alt="The Playlist Deck dock in OBS Studio: playlist picker, bound media source, now-playing card with transport, the playlist with durations and a file-not-found row, the edit toolbar and the end-of-clip selector" loading="lazy"><figcaption data-i18n="tour.cap">The dock inside OBS. Playlist, source and clip names are fictitious.</figcaption></figure>
+        <ul class="tour-notes">
+          <li><b data-i18n="tour.dur.t">Durations</b><span data-i18n="tour.dur.b">Every item shows its length, the toolbar the item count and the total running time.</span></li>
+          <li><b data-i18n="tour.miss.t">Missing files, said in words</b><span data-i18n="tour.miss.b">Marked in amber with “file not found”, not by colour alone, checked without freezing the dock.</span></li>
+          <li><b data-i18n="tour.end.t">End of clip</b><span data-i18n="tour.end.b">One menu decides what happens when a clip ends.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-alt" id="modes">
+    <div class="wrap">
+      <div class="center narrow">
+        <p class="eyebrow" data-i18n="md.eyebrow">End of clip</p>
+        <h2 data-i18n="md.title">Decide what happens next.</h2>
+        <p class="body" data-i18n="md.body">Six behaviours for the moment a clip ends. Pick one and press Play: the demo follows the same rules as the plugin.</p>
+      </div>
+      <div class="play" id="play">
+        <div class="picker picker-6" role="group" aria-label="End-of-clip mode">
+          <button type="button" data-mode="next" aria-pressed="true"><svg class="pick-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h12M11 7l5 5-5 5M20.5 5v14"/></svg><span data-i18n="md.next">Play next</span></button>
+          <button type="button" data-mode="loop" aria-pressed="false"><svg class="pick-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2.5l3 3-3 3M3.5 11.5v-2a4 4 0 0 1 4-4H20M7 21.5l-3-3 3-3M20.5 12.5v2a4 4 0 0 1-4 4H4"/></svg><span data-i18n="md.loop">Loop</span></button>
+          <button type="button" data-mode="loadnext" aria-pressed="false"><svg class="pick-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6v12M10 6v12M14 12h7M18 9l3 3-3 3"/></svg><span data-i18n="md.loadnext">Load next (paused)</span></button>
+          <button type="button" data-mode="stop" aria-pressed="false"><svg class="pick-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="5.5" width="13" height="13" rx="2"/></svg><span data-i18n="md.stop">Stop</span></button>
+          <button type="button" data-mode="shuffle" aria-pressed="false"><svg class="pick-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3.5h4.5V8M3.5 20.5l17-17M20.5 16v4.5H16M14.5 14.5l6 6M3.5 3.5l5 5"/></svg><span data-i18n="md.shuffle">Shuffle</span></button>
+          <button type="button" data-mode="repeat" aria-pressed="false"><svg class="pick-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2.5l3 3-3 3M3.5 11.5v-2a4 4 0 0 1 4-4H20M7 21.5l-3-3 3-3M20.5 12.5v2a4 4 0 0 1-4 4H4"/><path d="M11 10.5l1.5-1v5"/></svg><span data-i18n="md.repeat">Repeat one</span></button>
+        </div>
+        <div class="spec" aria-live="polite">
+          <p class="spec-x" data-spec></p>
+        </div>
+        <div class="stage stage-demo" id="demo-stage" data-start-mode="next">
+          <figure class="screen">
+            <div class="field monitor" data-mon data-clip="1" aria-hidden="true">
+              <span class="mon-tag" data-mon-tag hidden></span>
+              <div class="clip"><span class="clip-kicker" data-mon-kicker>01</span><span class="clip-title" data-mon-title>Opening titles</span></div>
+              <span class="sheen"></span>
+              <span class="live">LIVE</span>
+            </div>
+          </figure>
+          <div class="deck">
+            <div class="np">
+              <p class="np-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span data-np-title>Opening titles</span><span class="np-len" data-np-len>0:04</span></p>
+              <div class="np-bar"><i data-np-fill></i></div>
+              <p class="np-time"><span data-np-time>0:00 / 0:04</span><span data-np-left>-0:04</span><span class="np-next" data-np-next></span></p>
+            </div>
+            <ol class="rows" data-rows></ol>
+            <p class="deck-status" data-deck-status aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="controls controls-demo">
+          <button type="button" class="run" data-run><span data-i18n="btn.play">Play</span></button>
+          <button type="button" class="ghost-btn" data-cut hidden><span data-i18n="btn.cut">Cut to camera</span></button>
+        </div>
+        <p class="play-note" data-i18n="md.note">Click an item in the list to play it. Clips here last a few seconds.</p>
+        <div hidden data-strings>
+          <span data-i18n="clip.1">Opening titles</span><span data-i18n="clip.2">Sponsor reel</span><span data-i18n="clip.3">Interview</span><span data-i18n="clip.4">Closing titles</span>
+          <span data-i18n="np.then">then:</span><span data-i18n="np.shuffle">then: a random item</span>
+          <span data-i18n="st.playing">Playing:</span><span data-i18n="st.paused">Paused:</span><span data-i18n="st.idle">Ready.</span>
+          <span data-i18n="st.held">Holding the last frame. Cut away and the next clip loads, paused.</span>
+          <span data-i18n="st.staged">Staged, paused:</span><span data-i18n="st.end">End of the playlist. The last frame stays on screen.</span>
+          <span data-i18n="st.stopped">Stopped at the end of the clip.</span>
+          <span data-i18n="tag.held">Holding last frame</span><span data-i18n="tag.staged">Next clip staged</span><span data-i18n="tag.end">Last frame</span>
+          <span data-i18n="btn.pause">Pause</span><span data-i18n="btn.back">Back to the clips</span><span data-i18n="mon.cam">Camera 1</span>
+          <span data-i18n="md.next.d">Advance to the next item. At the end of the list, the last frame stays on screen.</span>
+          <span data-i18n="md.loop.d">Advance, and wrap around to the first item.</span>
+          <span data-i18n="md.loadnext.d">Hold the last frame on Program. The next clip loads, paused, only once the source is off air: it never goes live early.</span>
+          <span data-i18n="md.stop.d">Stop at the end of the clip.</span>
+          <span data-i18n="md.shuffle.d">A real bag shuffle: every item plays once, in random order, before any repeats.</span>
+          <span data-i18n="md.repeat.d">Play the current item again.</span>
+          <span data-i18n="dl.for">Download for</span><span data-i18n="dl.other">Also for</span><span data-i18n="dl.win">Installer .exe, or .zip for portable OBS</span><span data-i18n="dl.mac">Universal .tar.gz, Apple silicon and Intel</span><span data-i18n="dl.linux">.tar.gz for Ubuntu 26.04 · the 24.04 package is on the release page</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap stats">
+      <div><strong>6</strong><span data-i18n="stats.modes">end-of-clip modes</span></div>
+      <div><strong>20</strong><span data-i18n="stats.requests">remote requests</span></div>
+      <div><strong>16</strong><span data-i18n="stats.hotkeys">hotkeys</span></div>
+      <div><strong>10</strong><span data-i18n="stats.langs">languages</span></div>
+    </div>
+  </section>
+
+  <section class="band" id="features">
+    <div class="wrap">
+      <div class="center narrow">
+        <p class="eyebrow" data-i18n="feat.eyebrow">Features</p>
+        <h2 data-i18n="feat.title">Made for live shows.</h2>
+      </div>
+      <div class="grid">
+        <article><svg class="feat-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4.5" rx="1.2"/><rect x="3" y="10" width="18" height="4.5" rx="1.2"/><rect x="3" y="16" width="18" height="4.5" rx="1.2"/></svg><h3 data-i18n="feat.lib.t">A library of playlists.</h3><p data-i18n="feat.lib.b">A warm-up set, the main set, a folder of stingers: named playlists in one deck, kept between sessions and backed up on their own.</p></article>
+        <article><svg class="feat-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5V18a1.5 1.5 0 0 0 1.5 1.5h15A1.5 1.5 0 0 0 21 18V9a1.5 1.5 0 0 0-1.5-1.5H11L9 5H4.5A1.5 1.5 0 0 0 3 6.5z"/><path d="M12 11v5.5M9.5 14 12 16.5 14.5 14"/></svg><h3 data-i18n="feat.watch.t">Watch a folder.</h3><p data-i18n="feat.watch.b">Media dropped into it joins the playlist by itself. Files still being copied get a moment to finish, and nothing is added twice.</p></article>
+        <article><svg class="feat-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg><h3 data-i18n="feat.sched.t">Scheduled start.</h3><p data-i18n="feat.sched.b">A playlist can begin at a wall-clock time. The card counts down the last ten seconds, so it is never a surprise.</p></article>
+        <article><svg class="feat-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.3"/></svg><h3 data-i18n="feat.panic.t">Panic.</h3><p data-i18n="feat.panic.b">One button, hotkey or Stream Deck key stops playback and cuts to the scene you choose. A stopped source holds its last frame, so stopping alone is not enough.</p></article>
+        <article><svg class="feat-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><h3 data-i18n="feat.undo.t">Undo, not dialogs.</h3><p data-i18n="feat.undo.b">Remove, clear or an accidental reorder comes back with Ctrl+Z. No confirmation to click through mid-show.</p></article>
+        <article><svg class="feat-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20.5 20.5-5.4-5.4"/></svg><h3 data-i18n="feat.find.t">Finds moved files.</h3><p data-i18n="feat.find.b">Folders reorganised between shows? The deck looks for missing files by name where its other files live. Two matches are reported, never guessed.</p></article>
+        <article><svg class="feat-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="12" height="10" rx="1.5"/><rect x="9.5" y="9" width="12" height="10" rx="1.5"/></svg><h3 data-i18n="feat.scene.t">Switch scene when an item ends.</h3><p data-i18n="feat.scene.b">Cut, fade or stinger to a scene you choose, only when the item was really on air. Off until you turn it on.</p></article>
+        <article><svg class="feat-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5H6.5A1.5 1.5 0 0 0 5 5v14a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V8.5z"/><path d="M14 3.5v5h5M8.5 13h7M8.5 16.5h5"/></svg><h3 data-i18n="feat.files.t">Playlists as files.</h3><p data-i18n="feat.files.b">Save and open .json or .m3u/.m3u8, with relative paths on request so a show folder moves between machines.</p></article>
+        <article><svg class="feat-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 10h1M10.5 10h1M14.5 10h1M7 14h10"/></svg><h3 data-i18n="feat.keys.t">Hands on the keyboard.</h3><p data-i18n="feat.keys.b">Every control is reachable by Tab. Enter plays, Delete removes, F2 renames, and OBS hotkeys cover the rest.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-dark" id="remote">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow" data-i18n="rem.eyebrow">Remote control</p>
+        <h2 data-i18n="rem.title">Press a key. Everything follows.</h2>
+        <p class="body" data-i18n="rem.body">Playlist Deck answers obs-websocket requests and sends live events, so a Stream Deck, a script or your own tool can drive it and follow it.</p>
+        <ul class="ticks">
+          <li data-i18n="rem.sd">Stream Deck plugin included: the keys show the clip that is playing, and read “offline” when OBS is away.</li>
+          <li data-i18n="rem.drop">A press made while OBS was away is dropped, never fired minutes later.</li>
+          <li data-i18n="rem.ws">20 obs-websocket requests, plus events such as item-started and playlist-changed.</li>
+          <li data-i18n="rem.hot">Play item 1–9 as OBS hotkeys, for MIDI controllers and foot pedals.</li>
+        </ul>
+      </div>
+      <div class="hub" id="hub">
+        <div class="hub-src">
+          <div class="sdk" aria-hidden="true">
+            <span class="sdk-key"><svg viewBox="0 0 24 24"><path d="M18 6v12L9 12zM6 6v12"/></svg></span>
+            <span class="sdk-key sdk-title"><small data-hub-title>Sponsor reel</small><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></span>
+            <span class="sdk-key sdk-next"><svg viewBox="0 0 24 24"><path d="M6 6v12l9-6zM18 6v12"/></svg><span class="tap"></span></span>
+            <span class="sdk-key"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1"/></svg></span>
+            <span class="sdk-key"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5a4 4 0 0 1 0 5"/></svg></span>
+            <span class="sdk-key sdk-panic"><svg viewBox="0 0 24 24"><path d="M12 4.5 3.5 19h17z"/><path d="M12 10v4M12 16.5v.2"/></svg></span>
+          </div>
+          <p class="hub-caption">Stream Deck</p>
+        </div>
+        <div class="wires-box" aria-hidden="true"><svg class="wires" viewBox="0 0 100 300" aria-hidden="true">
+            <g class="wire-base">
+              <path d="M0,150 C50,150 50,50 100,50"/>
+              <path d="M0,150 L100,150"/>
+              <path d="M0,150 C50,150 50,250 100,250"/>
+            </g>
+            <g class="wire-pulse">
+              <path pathLength="100" d="M0,150 C50,150 50,50 100,50"/>
+              <path pathLength="100" d="M0,150 L100,150"/>
+              <path pathLength="100" d="M0,150 C50,150 50,250 100,250"/>
+            </g>
+          </svg>
+        </div>
+        <div class="hub-nodes" aria-hidden="true">
+          <div class="node">
+            <span class="node-label">OBS</span>
+            <div class="mini-mon" data-hub-mon data-clip="2"><span data-hub-s>Sponsor reel</span></div>
+          </div>
+          <div class="node">
+            <span class="node-label">Playlist Deck</span>
+            <div class="mini-row"><b data-hub-n>2</b><span data-hub-s>Sponsor reel</span></div>
+          </div>
+          <div class="node">
+            <span class="node-label">obs-websocket</span>
+            <code class="mini-code">item-started · <span data-hub-q>"Sponsor reel"</span></code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="download">
+    <div class="wrap">
+      <div class="center narrow">
+        <h2 data-i18n="dl.title">Free. Open source. OBS 30 or newer.</h2>
+        <p class="body" data-i18n="dl.body">Close OBS, install, then open Docks → Playlist Deck. Pick your media source and add some clips.</p>
+      </div>
+      <div class="get" id="get">
+        <a class="btn btn-big" href="https://github.com/angeloruggieridj/obs-playlist-deck/releases/latest" data-dl><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10"/></svg><span data-dl-label>Download for Windows</span></a>
+        <p class="get-pkg" data-dl-pkg>Installer .exe, or .zip for portable OBS</p>
+        <p class="get-others" data-dl-others><a href="https://github.com/angeloruggieridj/obs-playlist-deck/releases/latest" data-os="mac">macOS</a><a href="https://github.com/angeloruggieridj/obs-playlist-deck/releases/latest" data-os="linux">Linux</a></p>
+      </div>
+      <a class="sd-row" href="https://github.com/angeloruggieridj/obs-playlist-deck/releases/latest">
+        <span class="sd-keys" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="sd-text"><strong>Stream Deck</strong><span data-i18n="dl.sd">Included with every release, for the Stream Deck app 6.0 or newer. Needs the obs-websocket server on in OBS.</span></span>
+        <span class="sd-go"><span class="sd-soon" data-sd-soon data-i18n="dl.soon" hidden>Coming soon</span><span data-sd-ready><span data-i18n="dl.go">Download</span> ›</span></span>
+      </a>
+      <p class="fine" data-i18n="dl.fine">The builds are not code-signed: Windows may show SmartScreen, and on macOS the download quarantine has to be cleared once (<a href="https://github.com/angeloruggieridj/obs-playlist-deck#installation">steps in the README</a>). Every release ships SHA-256 digests and a build attestation: <a href="https://github.com/angeloruggieridj/obs-playlist-deck/blob/main/docs/verification.md">how to verify a download</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span data-i18n="foot.license">GPL-2.0-or-later. Not affiliated with the OBS Project.</span>
+    <nav>
+      <a href="https://github.com/angeloruggieridj/obs-playlist-deck">GitHub</a>
+      <a href="https://github.com/angeloruggieridj/obs-playlist-deck/blob/main/CHANGELOG.md">Changelog</a>
+      <a href="https://github.com/angeloruggieridj/obs-playlist-deck#remote-control--stream-deck" data-i18n="foot.remote">Remote control docs</a>
+      <a href="https://github.com/angeloruggieridj/obs-playlist-deck/issues" data-i18n="foot.issues">Report an issue</a>
+      <a href="https://angeloruggieridj.github.io/obs-scoreboard/" data-i18n="foot.suite">Also: ScoreBoard for OBS</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
