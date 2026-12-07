@@ -7,6 +7,10 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+
+- **Project website** at <https://angeloruggieridj.github.io/obs-playlist-deck/> (English and Italian).
+
 ## [1.4.2] — 2026-11-10
 
 With *Load next (paused)* the deck no longer skips an item, and the last clip of
